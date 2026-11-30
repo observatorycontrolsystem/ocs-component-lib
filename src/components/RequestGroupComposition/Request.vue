@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['request', 'panel', 'title'], 'Request')"
     :icon="getFromObject(formConfig, ['request', 'panel', 'icon'], 'fab fa-wpexplorer')"
     :can-copy="getFromObject(formConfig, ['request', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalReqs > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalReqs - 1"
     @remove="$emit('remove')"
     @show="show = $event"
     @copy="$emit('copy')"
@@ -258,6 +259,7 @@
       ref="configurations"
       :key="'configuration' + idx"
       :index="idx"
+      :total-configs="request.configurations.length"
       :request-index="index"
       :configuration="configuration"
       :parent-show="show"
@@ -305,6 +307,7 @@
       :key="'window' + idx"
       ref="window"
       :index="idx"
+      :total-windows="request.windows.length"
       :request-index="index"
       :window="window"
       :errors="getFromObject(errors, ['windows', idx], {})"
@@ -375,6 +378,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      required: true
+    },
+    totalReqs: {
       type: Number,
       required: true
     },

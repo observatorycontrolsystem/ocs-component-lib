@@ -94,6 +94,7 @@
       </custom-modal>
       <request
         :index="idx"
+        :total-reqs="requestGroup.requests.length"
         :request="request"
         :available-instruments="availableInstruments"
         :parent-show="show"
