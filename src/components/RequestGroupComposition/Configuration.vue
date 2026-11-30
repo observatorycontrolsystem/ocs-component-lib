@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['configuration', 'panel', 'title'], 'Configuration')"
     :icon="getFromObject(formConfig, ['configuration', 'panel', 'icon'], 'fas fa-cogs')"
     :can-copy="getFromObject(formConfig, ['configuration', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalConfigs > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalConfigs-1"
     @remove="$emit('remove')"
     @copy="$emit('copy')"
     @show="show = $event"
@@ -325,6 +326,7 @@
       :show="show"
       :parent-show="show"
       :index="idx"
+      :total-inst-configs="configuration.instrument_configs.length"
       :configuration-index="index"
       :request-index="requestIndex"
       :instrument-config="instrumentConfig"
@@ -431,6 +433,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      required: true
+    },
+    totalConfigs: {
       type: Number,
       required: true
     },

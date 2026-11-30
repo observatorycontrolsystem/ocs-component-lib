@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['instrumentConfig', 'panel', 'title'], 'Instrument Configuration')"
     :icon="getFromObject(formConfig, ['instrumentConfig', 'panel', 'icon'], 'fas fa-camera-retro')"
     :can-copy="getFromObject(formConfig, ['instrumentConfig', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalInstConfigs > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalInstConfigs-1"
     @remove="$emit('remove')"
     @copy="$emit('copy')"
     @show="show = $event"
@@ -65,6 +66,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      required: true
+    },
+    totalInstConfigs: {
       type: Number,
       required: true
     },
