@@ -9,7 +9,7 @@
     :errors="errors"
     :show="show"
     :index="index"
-    :max-index="totalConfigs-1"
+    :max-index="totalConfigs - 1"
     @remove="$emit('remove')"
     @copy="$emit('copy')"
     @show="show = $event"
