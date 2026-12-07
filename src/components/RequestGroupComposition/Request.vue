@@ -257,7 +257,7 @@
     <configuration
       v-for="(configuration, idx) in request.configurations"
       ref="configurations"
-      :key="'configuration' + idx"
+      :key="getComponentKey(configuration, 'configuration')"
       :index="idx"
       :total-configs="request.configurations.length"
       :request-index="index"
@@ -304,7 +304,7 @@
     </configuration>
     <window
       v-for="(window, idx) in request.windows"
-      :key="'window' + idx"
+      :key="getComponentKey(window, 'window')"
       ref="window"
       :index="idx"
       :total-windows="request.windows.length"
@@ -473,6 +473,8 @@ export default {
     const mosaicMaxNumPointings = inject('mosaicMaxNumPointings');
     const mosaicPatternOptions = inject('mosaicPatternOptions');
     const mosaicAllowed = inject('mosaicAllowed');
+    const componentKeys = new WeakMap();
+    let nextComponentKey = 0;
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -490,7 +492,9 @@ export default {
       getExpansionErrors,
       mosaicMaxNumPointings,
       mosaicPatternOptions,
-      mosaicAllowed
+      mosaicAllowed,
+      componentKeys,
+      nextComponentKey
     };
   },
   computed: {
@@ -571,6 +575,13 @@ export default {
         this.request.configurations[configId].repeat_duration = Math.floor(available_time) - 1;
         this.update();
       }
+    },
+    getComponentKey: function(component, componentType) {
+      if (!this.componentKeys.has(component)) {
+      this.nextComponentKey += 1
+      this.componentKeys.set(component, componentType+this.nextComponentKey)
+      }
+      return this.componentKeys.get(component)
     },
     configurationUpdated: function(data) {
       this.update(data);

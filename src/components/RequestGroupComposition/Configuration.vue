@@ -322,7 +322,7 @@
     </b-container>
     <instrument-config-panel
       v-for="(instrumentConfig, idx) in configuration.instrument_configs"
-      :key="idx"
+      :key="getInstConfigKey(instrumentConfig)"
       :show="show"
       :parent-show="show"
       :index="idx"
@@ -527,6 +527,8 @@ export default {
   setup: function() {
     const ditherPatternOptions = inject('ditherPatternOptions');
     const ditheringAllowed = inject('ditheringAllowed');
+    const instConfigKeys = new WeakMap();
+    let nextInstConfigKey = 0;
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -543,7 +545,9 @@ export default {
       generateExpansion,
       getExpansionErrors,
       ditherPatternOptions,
-      ditheringAllowed
+      ditheringAllowed,
+      instConfigKeys,
+      nextInstConfigKey
     };
   },
   computed: {
@@ -733,6 +737,13 @@ export default {
   methods: {
     getFromObject(obj, path, defaultValue) {
       return getFromObject(obj, path, defaultValue);
+    },
+    getInstConfigKey: function(component) {
+      if (!this.instConfigKeys.has(component)) {
+      this.nextInstConfigKey += 1
+      this.instConfigKeys.set(component, 'instrumentConfig'+this.nextInstConfigKey)
+      }
+      return this.instConfigKeys.get(component)
     },
     defaultConfigurationTypeIndex: function() {
       let defaultConfigurationType = _.get(this.availableInstruments, [this.configuration.instrument_type, 'default_configuration_type'], '');
