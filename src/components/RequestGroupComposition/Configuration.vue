@@ -740,9 +740,9 @@ export default {
     },
     getInstConfigKey: function(component) {
       if (!this.instConfigKeys.has(component)) {
-      this.nextInstConfigKey += 1;
-      this.instConfigKeys.set(component, 'instrumentConfig'+this.nextInstConfigKey);
-      };
+        this.nextInstConfigKey += 1;
+        this.instConfigKeys.set(component, 'instrumentConfig' + this.nextInstConfigKey);
+      }
       return this.instConfigKeys.get(component);
     },
     defaultConfigurationTypeIndex: function() {
