@@ -578,10 +578,10 @@ export default {
     },
     getComponentKey: function(component, componentType) {
       if (!this.componentKeys.has(component)) {
-      this.nextComponentKey += 1
-      this.componentKeys.set(component, componentType+this.nextComponentKey)
-      }
-      return this.componentKeys.get(component)
+      this.nextComponentKey += 1;
+      this.componentKeys.set(component, componentType+this.nextComponentKey);
+      };
+      return this.componentKeys.get(component);
     },
     configurationUpdated: function(data) {
       this.update(data);

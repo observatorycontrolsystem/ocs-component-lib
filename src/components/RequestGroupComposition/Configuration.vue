@@ -740,10 +740,10 @@ export default {
     },
     getInstConfigKey: function(component) {
       if (!this.instConfigKeys.has(component)) {
-      this.nextInstConfigKey += 1
-      this.instConfigKeys.set(component, 'instrumentConfig'+this.nextInstConfigKey)
-      }
-      return this.instConfigKeys.get(component)
+      this.nextInstConfigKey += 1;
+      this.instConfigKeys.set(component, 'instrumentConfig'+this.nextInstConfigKey);
+      };
+      return this.instConfigKeys.get(component);
     },
     defaultConfigurationTypeIndex: function() {
       let defaultConfigurationType = _.get(this.availableInstruments, [this.configuration.instrument_type, 'default_configuration_type'], '');
