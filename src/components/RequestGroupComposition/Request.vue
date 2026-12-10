@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['request', 'panel', 'title'], 'Request')"
     :icon="getFromObject(formConfig, ['request', 'panel', 'icon'], 'fab fa-wpexplorer')"
     :can-copy="getFromObject(formConfig, ['request', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalReqs > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalReqs - 1"
     @remove="$emit('remove')"
     @show="show = $event"
     @copy="$emit('copy')"
@@ -256,8 +257,9 @@
     <configuration
       v-for="(configuration, idx) in request.configurations"
       ref="configurations"
-      :key="'configuration' + idx"
+      :key="getComponentKey(configuration, 'configuration')"
       :index="idx"
+      :total-configs="request.configurations.length"
       :request-index="index"
       :configuration="configuration"
       :parent-show="show"
@@ -302,9 +304,10 @@
     </configuration>
     <window
       v-for="(window, idx) in request.windows"
-      :key="'window' + idx"
+      :key="getComponentKey(window, 'window')"
       ref="window"
       :index="idx"
+      :total-windows="request.windows.length"
       :request-index="index"
       :window="window"
       :errors="getFromObject(errors, ['windows', idx], {})"
@@ -340,6 +343,7 @@ import CustomModal from '@/components/RequestGroupComposition/CustomModal.vue';
 import MosaicPlot from '@/components/Plots/MosaicPlot.vue';
 import DataLoader from '@/components/Util/DataLoader.vue';
 import requestExpansionWithModalConfirm from '@/composables/requestExpansionWithModalConfirm.js';
+import buildComponentKeys from '@/composables/buildComponentKeys.js';
 import { collapseMixin } from '@/mixins/collapseMixins.js';
 import { getFromObject, objAsString } from '@/util';
 
@@ -375,6 +379,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      required: true
+    },
+    totalReqs: {
       type: Number,
       required: true
     },
@@ -456,9 +464,6 @@ export default {
           numRows: 3,
           numColumns: 3
         }
-      },
-      position: {
-        requestIndex: this.index
       }
     };
   },
@@ -466,6 +471,7 @@ export default {
     const mosaicMaxNumPointings = inject('mosaicMaxNumPointings');
     const mosaicPatternOptions = inject('mosaicPatternOptions');
     const mosaicAllowed = inject('mosaicAllowed');
+    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -483,7 +489,10 @@ export default {
       getExpansionErrors,
       mosaicMaxNumPointings,
       mosaicPatternOptions,
-      mosaicAllowed
+      mosaicAllowed,
+      componentKeys,
+      nextComponentKey,
+      getComponentKey
     };
   },
   computed: {
@@ -510,6 +519,11 @@ export default {
         return numPoints > this.mosaicMaxNumPointings;
       }
       return false;
+    },
+    position: function() {
+      return {
+        requestIndex: this.index
+      };
     }
   },
   methods: {

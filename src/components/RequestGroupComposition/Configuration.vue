@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['configuration', 'panel', 'title'], 'Configuration')"
     :icon="getFromObject(formConfig, ['configuration', 'panel', 'icon'], 'fas fa-cogs')"
     :can-copy="getFromObject(formConfig, ['configuration', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalConfigs > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalConfigs - 1"
     @remove="$emit('remove')"
     @copy="$emit('copy')"
     @show="show = $event"
@@ -321,10 +322,11 @@
     </b-container>
     <instrument-config-panel
       v-for="(instrumentConfig, idx) in configuration.instrument_configs"
-      :key="idx"
+      :key="getComponentKey(instrumentConfig, 'instrumentConfig')"
       :show="show"
       :parent-show="show"
       :index="idx"
+      :total-inst-configs="configuration.instrument_configs.length"
       :configuration-index="index"
       :request-index="requestIndex"
       :instrument-config="instrumentConfig"
@@ -400,6 +402,7 @@ import ExtraParamsFields from '@/components/RequestGroupComposition/ExtraParamsF
 import { collapseMixin } from '@/mixins/collapseMixins.js';
 import { getFromObject, objAsString } from '@/util';
 import requestExpansionWithModalConfirm from '@/composables/requestExpansionWithModalConfirm.js';
+import buildComponentKeys from '@/composables/buildComponentKeys.js';
 
 export default {
   name: 'Configuration',
@@ -431,6 +434,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      required: true
+    },
+    totalConfigs: {
       type: Number,
       required: true
     },
@@ -484,10 +491,6 @@ export default {
     return {
       show: this.initialShow,
       selectedInstrumentCategory: this.getInstrumentCategory(),
-      position: {
-        requestIndex: this.requestIndex,
-        configurationIndex: this.index
-      },
       dither: {
         fields: [
           { key: 'ra', label: 'Right ascension offset (arcsec)' },
@@ -521,6 +524,7 @@ export default {
   setup: function() {
     const ditherPatternOptions = inject('ditherPatternOptions');
     const ditheringAllowed = inject('ditheringAllowed');
+    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -537,7 +541,10 @@ export default {
       generateExpansion,
       getExpansionErrors,
       ditherPatternOptions,
-      ditheringAllowed
+      ditheringAllowed,
+      componentKeys,
+      nextComponentKey,
+      getComponentKey
     };
   },
   computed: {
@@ -657,6 +664,12 @@ export default {
       return {
         fieldOfViewDegrees: _.get(cameraTypeInfo, 'science_field_of_view', 0) / 60,
         arcSecPerPixel: _.get(cameraTypeInfo, 'pixel_scale', 0)
+      };
+    },
+    position: function() {
+      return {
+        requestIndex: this.requestIndex,
+        configurationIndex: this.index
       };
     }
   },

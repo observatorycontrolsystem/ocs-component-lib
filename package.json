@@ -1,6 +1,6 @@
 {
   "name": "ocs-component-lib",
-  "version": "0.13.4",
+  "version": "0.13.5",
   "private": false,
   "description": "Component library for an astronomical observatory control system frontend",
   "scripts": {
@@ -42,7 +42,7 @@
     "vis": "4.19.1",
     "vue-ctk-date-time-picker": "^2.0.9",
     "vue-router": "^3.2.0",
-    "vue-template-compiler": "^2.6.11"
+    "vue-template-compiler": "~2.6.11"
   },
   "peerDependencies": {
     "@vue/composition-api": "^1.0.0-rc.7",

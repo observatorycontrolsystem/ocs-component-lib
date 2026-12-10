@@ -66,7 +66,7 @@
         </b-col>
       </b-form-row>
     </b-container>
-    <div v-for="(request, idx) in requestGroup.requests" :key="'request' + idx">
+    <div v-for="(request, idx) in requestGroup.requests" :key="getComponentKey(request, 'request')">
       <custom-modal
         :show="expansion.showModal"
         header="Generated Cadence"
@@ -94,6 +94,7 @@
       </custom-modal>
       <request
         :index="idx"
+        :total-reqs="requestGroup.requests.length"
         :request="request"
         :available-instruments="availableInstruments"
         :parent-show="show"
@@ -161,6 +162,7 @@ import CustomSelect from '@/components/RequestGroupComposition/CustomSelect.vue'
 import DataLoader from '@/components/Util/DataLoader.vue';
 import { generateDurationString, getFromObject, defaultDatetimeFormat } from '@/util';
 import requestExpansionWithModalConfirm from '@/composables/requestExpansionWithModalConfirm.js';
+import buildComponentKeys from '@/composables/buildComponentKeys.js';
 
 export default {
   name: 'RequestGroup',
@@ -248,6 +250,7 @@ export default {
   },
   setup: function() {
     const datetimeFormat = inject('datetimeFormat', defaultDatetimeFormat);
+    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -263,7 +266,10 @@ export default {
       checkReadyToGenerateExpansion,
       generateExpansion,
       getExpansionErrors,
-      datetimeFormat
+      datetimeFormat,
+      componentKeys,
+      nextComponentKey,
+      getComponentKey
     };
   },
   computed: {
