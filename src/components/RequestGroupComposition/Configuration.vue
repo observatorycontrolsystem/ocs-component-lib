@@ -322,7 +322,7 @@
     </b-container>
     <instrument-config-panel
       v-for="(instrumentConfig, idx) in configuration.instrument_configs"
-      :key="getInstConfigKey(instrumentConfig)"
+      :key="getComponentKey(instrumentConfig, 'instrumentConfig')"
       :show="show"
       :parent-show="show"
       :index="idx"
@@ -402,6 +402,7 @@ import ExtraParamsFields from '@/components/RequestGroupComposition/ExtraParamsF
 import { collapseMixin } from '@/mixins/collapseMixins.js';
 import { getFromObject, objAsString } from '@/util';
 import requestExpansionWithModalConfirm from '@/composables/requestExpansionWithModalConfirm.js';
+import buildComponentKeys from '@/composables/buildComponentKeys.js';
 
 export default {
   name: 'Configuration',
@@ -527,8 +528,10 @@ export default {
   setup: function() {
     const ditherPatternOptions = inject('ditherPatternOptions');
     const ditheringAllowed = inject('ditheringAllowed');
-    const instConfigKeys = new WeakMap();
-    let nextInstConfigKey = 0;
+    const {
+      componentKeys,
+      nextComponentKey,
+      getComponentKey} = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -546,8 +549,9 @@ export default {
       getExpansionErrors,
       ditherPatternOptions,
       ditheringAllowed,
-      instConfigKeys,
-      nextInstConfigKey
+      componentKeys,
+      nextComponentKey,
+      getComponentKey
     };
   },
   computed: {
@@ -737,13 +741,6 @@ export default {
   methods: {
     getFromObject(obj, path, defaultValue) {
       return getFromObject(obj, path, defaultValue);
-    },
-    getInstConfigKey: function(component) {
-      if (!this.instConfigKeys.has(component)) {
-        this.nextInstConfigKey += 1;
-        this.instConfigKeys.set(component, 'instrumentConfig' + this.nextInstConfigKey);
-      }
-      return this.instConfigKeys.get(component);
     },
     defaultConfigurationTypeIndex: function() {
       let defaultConfigurationType = _.get(this.availableInstruments, [this.configuration.instrument_type, 'default_configuration_type'], '');

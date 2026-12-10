@@ -343,6 +343,7 @@ import CustomModal from '@/components/RequestGroupComposition/CustomModal.vue';
 import MosaicPlot from '@/components/Plots/MosaicPlot.vue';
 import DataLoader from '@/components/Util/DataLoader.vue';
 import requestExpansionWithModalConfirm from '@/composables/requestExpansionWithModalConfirm.js';
+import buildComponentKeys from '@/composables/buildComponentKeys.js';
 import { collapseMixin } from '@/mixins/collapseMixins.js';
 import { getFromObject, objAsString } from '@/util';
 
@@ -473,8 +474,10 @@ export default {
     const mosaicMaxNumPointings = inject('mosaicMaxNumPointings');
     const mosaicPatternOptions = inject('mosaicPatternOptions');
     const mosaicAllowed = inject('mosaicAllowed');
-    const componentKeys = new WeakMap();
-    let nextComponentKey = 0;
+    const {
+      componentKeys,
+      nextComponentKey,
+      getComponentKey} = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -494,7 +497,8 @@ export default {
       mosaicPatternOptions,
       mosaicAllowed,
       componentKeys,
-      nextComponentKey
+      nextComponentKey,
+      getComponentKey
     };
   },
   computed: {
@@ -575,13 +579,6 @@ export default {
         this.request.configurations[configId].repeat_duration = Math.floor(available_time) - 1;
         this.update();
       }
-    },
-    getComponentKey: function(component, componentType) {
-      if (!this.componentKeys.has(component)) {
-        this.nextComponentKey += 1;
-        this.componentKeys.set(component, componentType + this.nextComponentKey);
-      }
-      return this.componentKeys.get(component);
     },
     configurationUpdated: function(data) {
       this.update(data);
