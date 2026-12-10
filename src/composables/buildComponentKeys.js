@@ -1,14 +1,13 @@
-export default function buildComponentKeys(){
-
+export default function buildComponentKeys() {
   const componentKeys = new WeakMap();
   let nextComponentKey = 0;
 
   const getComponentKey = (component, componentType) => {
-      if (!componentKeys.has(component)) {
-        nextComponentKey += 1;
-        componentKeys.set(component, componentType + nextComponentKey);
-      }
-      return componentKeys.get(component);
+    if (!componentKeys.has(component)) {
+      nextComponentKey += 1;
+      componentKeys.set(component, componentType + nextComponentKey);
+    }
+    return componentKeys.get(component);
   };
 
   return {
@@ -16,5 +15,4 @@ export default function buildComponentKeys(){
     nextComponentKey,
     getComponentKey
   };
-
 }
