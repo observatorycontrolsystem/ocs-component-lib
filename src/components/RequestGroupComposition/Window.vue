@@ -189,11 +189,7 @@ export default {
       showAirmass: false,
       cadence: 'none',
       period: 24.0,
-      jitter: 12.0,
-      position: {
-        requestIndex: this.requestIndex,
-        windowIndex: this.index
-      }
+      jitter: 12.0
     };
   },
   computed: {
@@ -204,6 +200,12 @@ export default {
         combinedError = _.concat(combinedError, extractTopLevelErrors(this.airmassData));
       }
       return combinedError;
+    },
+    position: function() {
+      return {
+        requestIndex: this.requestIndex,
+        windowIndex: this.index
+      };
     }
   },
   methods: {

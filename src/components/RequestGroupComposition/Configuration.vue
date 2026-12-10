@@ -491,10 +491,6 @@ export default {
     return {
       show: this.initialShow,
       selectedInstrumentCategory: this.getInstrumentCategory(),
-      position: {
-        requestIndex: this.requestIndex,
-        configurationIndex: this.index
-      },
       dither: {
         fields: [
           { key: 'ra', label: 'Right ascension offset (arcsec)' },
@@ -668,6 +664,12 @@ export default {
       return {
         fieldOfViewDegrees: _.get(cameraTypeInfo, 'science_field_of_view', 0) / 60,
         arcSecPerPixel: _.get(cameraTypeInfo, 'pixel_scale', 0)
+      };
+    },
+    position: function() {
+      return {
+        requestIndex: this.requestIndex,
+        configurationIndex: this.index
       };
     }
   },

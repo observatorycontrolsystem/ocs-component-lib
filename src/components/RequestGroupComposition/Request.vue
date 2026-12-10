@@ -464,9 +464,6 @@ export default {
           numRows: 3,
           numColumns: 3
         }
-      },
-      position: {
-        requestIndex: this.index
       }
     };
   },
@@ -522,6 +519,11 @@ export default {
         return numPoints > this.mosaicMaxNumPointings;
       }
       return false;
+    },
+    position: function() {
+      return {
+        requestIndex: this.index
+      };
     }
   },
   methods: {

@@ -286,12 +286,16 @@ export default {
         { value: 'MPC_MINOR_PLANET', text: 'MPC Minor Planet' },
         { value: 'MPC_COMET', text: 'MPC Comet' },
         { value: 'JPL_MAJOR_PLANET', text: 'JPL Major Planet' }
-      ],
-      position: {
+      ]
+    };
+  },
+  computed: {
+    position: function() {
+      return {
         requestIndex: this.requestIndex,
         configurationIndex: this.configurationIndex
-      }
-    };
+      };
+    }
   },
   watch: {
     'target.type': function(value) {

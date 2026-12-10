@@ -108,17 +108,19 @@ export default {
   },
   data: function() {
     return {
-      show: this.parentShow,
-      position: {
-        requestIndex: this.requestIndex,
-        configurationIndex: this.configurationIndex,
-        instrumentConfigIndex: this.index
-      }
+      show: this.parentShow
     };
   },
   computed: {
     topLevelErrors: function() {
       return extractTopLevelErrors(this.errors);
+    },
+    position: function() {
+      return {
+        requestIndex: this.requestIndex,
+        configurationIndex: this.configurationIndex,
+        instrumentConfigIndex: this.index
+      };
     }
   },
   methods: {
