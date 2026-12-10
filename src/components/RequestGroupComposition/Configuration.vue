@@ -528,7 +528,7 @@ export default {
   setup: function() {
     const ditherPatternOptions = inject('ditherPatternOptions');
     const ditheringAllowed = inject('ditheringAllowed');
-    const {componentKeys, nextComponentKey, getComponentKey} = buildComponentKeys();
+    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
