@@ -11,8 +11,6 @@ export default function buildComponentKeys() {
   };
 
   return {
-    componentKeys,
-    nextComponentKey,
     getComponentKey
   };
 }

@@ -471,7 +471,7 @@ export default {
     const mosaicMaxNumPointings = inject('mosaicMaxNumPointings');
     const mosaicPatternOptions = inject('mosaicPatternOptions');
     const mosaicAllowed = inject('mosaicAllowed');
-    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
+    const { getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -490,8 +490,6 @@ export default {
       mosaicMaxNumPointings,
       mosaicPatternOptions,
       mosaicAllowed,
-      componentKeys,
-      nextComponentKey,
       getComponentKey
     };
   },

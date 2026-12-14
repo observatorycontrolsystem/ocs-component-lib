@@ -250,7 +250,7 @@ export default {
   },
   setup: function() {
     const datetimeFormat = inject('datetimeFormat', defaultDatetimeFormat);
-    const { componentKeys, nextComponentKey, getComponentKey } = buildComponentKeys();
+    const { getComponentKey } = buildComponentKeys();
     const {
       expansion,
       acceptExpansionForKeyOnObject,
@@ -267,8 +267,6 @@ export default {
       generateExpansion,
       getExpansionErrors,
       datetimeFormat,
-      componentKeys,
-      nextComponentKey,
       getComponentKey
     };
   },
