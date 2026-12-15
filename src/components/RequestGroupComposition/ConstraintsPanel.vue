@@ -84,12 +84,16 @@ export default {
   },
   data: function() {
     return {
-      show: this.parentShow,
-      position: {
+      show: this.parentShow
+    };
+  },
+  computed: {
+    position: function() {
+      return {
         requestIndex: this.requestIndex,
         configurationIndex: this.configurationIndex
-      }
-    };
+      };
+    }
   },
   methods: {
     getFromObject(obj, path, defaultValue) {

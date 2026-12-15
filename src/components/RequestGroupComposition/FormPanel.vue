@@ -23,7 +23,7 @@
                 </b-col>
                 <b-col class="text-center">
                   <h6>
-                    {{ title }} <span v-if="index > 0">#{{ index + 1 }}</span>
+                    {{ title }} <span v-if="maxIndex > 0">#{{ index + 1 }}</span>
                   </h6>
                 </b-col>
                 <b-col class="text-right">
@@ -102,6 +102,10 @@ export default {
       required: true
     },
     index: {
+      type: Number,
+      default: 0
+    },
+    maxIndex: {
       type: Number,
       default: 0
     }

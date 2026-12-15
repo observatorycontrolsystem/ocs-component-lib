@@ -5,10 +5,11 @@
     :title="getFromObject(formConfig, ['window', 'panel', 'title'], 'Window')"
     :icon="getFromObject(formConfig, ['window', 'panel', 'icon'], 'fas fa-calendar')"
     :can-copy="getFromObject(formConfig, ['window', 'panel', 'canCopy'], true)"
-    :can-remove="index > 0"
+    :can-remove="totalWindows > 1"
     :errors="errors"
     :show="show"
     :index="index"
+    :max-index="totalWindows - 1"
     @remove="$emit('remove')"
     @copy="$emit('copy')"
     @show="show = $event"
@@ -142,6 +143,10 @@ export default {
       type: Number,
       required: true
     },
+    totalWindows: {
+      type: Number,
+      required: true
+    },
     requestIndex: {
       type: Number,
       required: true
@@ -184,11 +189,7 @@ export default {
       showAirmass: false,
       cadence: 'none',
       period: 24.0,
-      jitter: 12.0,
-      position: {
-        requestIndex: this.requestIndex,
-        windowIndex: this.index
-      }
+      jitter: 12.0
     };
   },
   computed: {
@@ -199,6 +200,12 @@ export default {
         combinedError = _.concat(combinedError, extractTopLevelErrors(this.airmassData));
       }
       return combinedError;
+    },
+    position: function() {
+      return {
+        requestIndex: this.requestIndex,
+        windowIndex: this.index
+      };
     }
   },
   methods: {
