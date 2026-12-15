@@ -53,17 +53,25 @@ jobs:
     needs: run_tests
     if: github.event_name == 'create' && github.event.ref_type == 'tag' && github.event.repository.fork == false
     runs-on: ubuntu-latest
+    # Required for npm trusted publishing (OIDC)
+    permissions:
+      id-token: write
+      contents: read
     steps:
     - name: Check out repository
-      uses: actions/checkout@v2
-    # Setup .npmrc file to publish to npm
-    - uses: actions/setup-node@v2
+      uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
       with:
-        node-version: '16.x'
-        registry-url: 'https://registry.npmjs.org'
+        node-version: '20.x'
     - run: npm ci
     - run: npm run build
-    - run: npm prune --production
-    - run: npm publish
       env:
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        NODE_OPTIONS: --openssl-legacy-provider
+    - run: npm prune --omit=dev
+    # npm publish needs npm >= 11.5.1 and Node >= 22.14; the vue-cli build is only tested up to Node 20
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24.x'
+        registry-url: 'https://registry.npmjs.org'
+    - run: npm install -g npm@latest
+    - run: npm publish
